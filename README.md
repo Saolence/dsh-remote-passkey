@@ -51,10 +51,10 @@
 
 适用于 **DeepSeek Harness Desktop**，宿主版本范围为 `>=0.3.0-rc.1 <0.4.0-0`。浏览器需要支持 WebAuthn、可发现凭据和 `PublicKeyCredential` 的 JSON 接口。
 
-拿到 `dsh-remote-passkey-0.1.0.tgz` 后，在压缩包所在目录执行下方命令。只有源码时，先按[从源码构建](#从源码构建)生成安装包。
+拿到 `dsh-remote-passkey-0.1.1.tgz` 后，在压缩包所在目录执行下方命令。只有源码时，先按[从源码构建](#从源码构建)生成安装包。
 
 ```bash
-dsh plugin --profile desktop add "$PWD/dsh-remote-passkey-0.1.0.tgz"
+dsh plugin --profile desktop add "$PWD/dsh-remote-passkey-0.1.1.tgz"
 ```
 
 按宿主提示重启，打开 **设置 → 远程访问 → 首次安装向导**。新安装时，远程登录页和局域网转发默认都关闭。

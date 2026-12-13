@@ -51,10 +51,10 @@ If your iPhone and Mac share one iCloud passkey, consider registering a separate
 
 Requires **DeepSeek Harness Desktop** `>=0.3.0-rc.1 <0.4.0-0` and a browser with WebAuthn, discoverable credentials and the `PublicKeyCredential` JSON methods.
 
-Run this in the directory containing `dsh-remote-passkey-0.1.0.tgz`. If you have the source tree, [build the archive first](#build-from-source).
+Run this in the directory containing `dsh-remote-passkey-0.1.1.tgz`. If you have the source tree, [build the archive first](#build-from-source).
 
 ```bash
-dsh plugin --profile desktop add "$PWD/dsh-remote-passkey-0.1.0.tgz"
+dsh plugin --profile desktop add "$PWD/dsh-remote-passkey-0.1.1.tgz"
 ```
 
 Restart if prompted, then open **Settings → dsh-remote-passkey → Setup guide**. Both features default to off.

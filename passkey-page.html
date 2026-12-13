@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>登录工作台 · dsh-remote-passkey</title>
+<style>
+*{box-sizing:border-box}body{color-scheme:light dark;margin:0;min-height:100svh;display:grid;place-items:center;background:light-dark(#f4f7fc,#121722);color:light-dark(#16213a,#edf2ff);font:16px/1.6 system-ui,sans-serif;padding:20px}
+main{width:min(100%,400px);min-width:0;background:light-dark(#fff,#1c2331);border:1px solid #8192ad38;border-radius:24px;padding:clamp(22px,6vw,36px);box-shadow:0 16px 55px #16213a0d}
+header{display:flex;align-items:center;gap:10px;font-weight:600}svg{color:light-dark(#245bc4,#86b2ff)}h1{margin:30px 0 0;font-size:26px}small,p{color:light-dark(#52617b,#bac7dd);overflow-wrap:anywhere}p{font-size:14px;margin:22px 0 16px}
+button,a{display:block;text-align:center;font:inherit;padding:11px;border-radius:12px;width:100%;cursor:pointer}button{background:#245bc4;color:white;border:0;font-weight:550}button:disabled{opacity:.65}a{color:inherit;text-decoration:none;margin-top:8px;font-size:14px}a:hover{background:#8497ab19}:focus-visible{outline:3px solid #719aff;outline-offset:3px}
+details{margin-top:14px}summary{cursor:pointer;text-align:center;padding:6px}input{font:inherit;padding:10px;border:1px solid #8795ae;border-radius:10px;width:100%;margin:6px 0 12px}form{padding-top:12px}
+</style></head><body><main>
+<header><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 17h18M3 12q9-14 18 0M6 9v11M18 9v11M10 6v11M14 6v11"/></svg>dsh-remote-passkey</header>
+<h1>登录工作台</h1><small></small>
+<p role="status">使用指纹、面容或设备密码验证身份。首次访问请选「其他登录方式」。</p>
+<button disabled>用通行密钥登录</button>
+<details PASSWORD_MODE><summary>使用备用密码</summary>
+<form method="post"><input type="hidden" autocomplete="username" value="DSH Owner">
+<label>备用密码<input type="password" autocomplete="current-password" maxlength="128" required></label>
+<button>用密码登录</button></form></details>
+<a href="/?login=standard">其他登录方式</a></main>
+<script nonce="NONCE">
+const button = document.querySelector('button'), message = document.querySelector('p')
+document.querySelector('small').textContent = location.host
+window.addEventListener('pageshow', event => { if (event.persisted) location.reload() })
+async function post(step, data) {
+  const r = await fetch('/dsh-remote-passkey/' + step, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data), redirect: 'error', cache: 'no-store' })
+  if (!r.ok) throw Error(String(r.status))
+  return r.json()
+}
+const api = window.PublicKeyCredential
+if (api?.parseRequestOptionsFromJSON && api.prototype.toJSON) button.disabled = false
+else message.textContent = '此浏览器暂不支持通行密钥，请使用其他登录方式。'
+button.onclick = async () => {
+  button.disabled = true
+  message.textContent = '请在设备上确认身份…'
+  try {
+    const opts = await post('login/options', {})
+    const key = await navigator.credentials.get({ publicKey: api.parseRequestOptionsFromJSON(opts) })
+    await post('login/finish', {challenge: opts.challenge, response: key.toJSON()})
+    location.replace('/')
+  } catch (error) {
+    message.textContent = error.name === 'NotAllowedError' ? '已取消或验证超时，请重试。' : '登录未完成，请重试或选择其他登录方式。'
+    button.disabled = false
+  }
+}
+const form = document.querySelector('form')
+form.onsubmit = async event => {
+  event.preventDefault()
+  const field = form.querySelector('input[type=password]')
+  const submit = form.querySelector('button')
+  if (submit.disabled) return
+  submit.disabled = true
+  message.textContent = '正在验证…'
+  try {
+    await post('password', {value: field.value})
+    location.replace('/')
+  } catch (error) {
+    message.textContent = error.message === '429' ? '尝试过于频繁，请稍后再试或使用通行密钥。' : '登录未完成，请检查密码或使用其他方式。'
+    field.focus()
+  } finally { field.value = ''; submit.disabled = false }
+}
+</script></body></html>

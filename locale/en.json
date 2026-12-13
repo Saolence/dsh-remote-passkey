@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "dsh-remote-passkey",
+    "description": "Access this desktop through your HTTPS gateway. Manage a passkey, copy links, test connectivity and inspect relay activity. Only dsh-remote-passkey settings are changed.",
+    "detail": "docs/DETAIL.md"
+  }
+}

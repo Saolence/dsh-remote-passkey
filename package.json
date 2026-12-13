@@ -1,0 +1,74 @@
+{
+  "name": "dsh-remote-passkey",
+  "version": "0.1.0",
+  "private": true,
+  "description": "dsh-remote-passkey — 让受信任的 HTTPS 网关安全接入本机 DeepSeek Harness Desktop，支持独立通行密钥和入口检测。",
+  "license": "UNLICENSED",
+  "type": "module",
+  "engines": {
+    "dsh": ">=0.3.0-rc.1 <0.4.0-0"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "passkey.js",
+    "passkey-routes.js",
+    "passkey-page.html",
+    "control.js",
+    "relay.js",
+    "network.js",
+    "domain.js",
+    "client.js",
+    "cordis.patch.yml",
+    "icon.svg",
+    "README.md",
+    "README.en.md",
+    "locale/zh.json",
+    "locale/en.json",
+    "docs/DETAIL.md",
+    "docs/DETAIL.zh.md",
+    "docs/preview.svg",
+    "address.js",
+    "diagnostics.js",
+    "session.js",
+    "homepage.js",
+    "security.js"
+  ],
+  "dependencies": {
+    "@deepseek-ai/schemastery": "3.20.0",
+    "@simplewebauthn/server": "14.2.0"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "release": "node release.mjs",
+    "prepack": "node -e \"console.error('Use npm run release to exclude this installation configuration.'); process.exit(1)\""
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-client-ui-settings-general"
+      ]
+    }
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "remote-access",
+    "reverse-proxy",
+    "tcp-relay",
+    "passkey",
+    "webauthn"
+  ]
+}

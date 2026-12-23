@@ -7,7 +7,7 @@
 <p align="center"><strong>简体中文</strong> · <a href="README.en.md">English</a></p>
 
 <p align="center">
-  <img alt="v0.1.0" src="https://img.shields.io/badge/version-0.1.0-176b75?style=flat-square">
+<img alt="v0.1.2" src="https://img.shields.io/badge/version-0.1.2-176b75?style=flat-square">
   <img alt="DSH Desktop" src="https://img.shields.io/badge/host-DSH%20Desktop-7da1de?style=flat-square">
   <img alt="WebAuthn" src="https://img.shields.io/badge/passkeys-WebAuthn-2f6f4f?style=flat-square">
 </p>
@@ -49,12 +49,12 @@
 
 ## 安装
 
-适用于 **DeepSeek Harness Desktop**，宿主版本范围为 `>=0.3.0-rc.1 <0.4.0-0`。浏览器需要支持 WebAuthn、可发现凭据和 `PublicKeyCredential` 的 JSON 接口。
+适用于 **DeepSeek Harness Desktop**。插件不声明 DSH 版本范围，已在 `0.4.0-alpha.1` 上验证；其他版本取决于其宿主接口是否兼容。浏览器需要支持 WebAuthn、可发现凭据和 `PublicKeyCredential` 的 JSON 接口。
 
-拿到 `dsh-remote-passkey-0.1.1.tgz` 后，在压缩包所在目录执行下方命令。只有源码时，先按[从源码构建](#从源码构建)生成安装包。
+拿到 `dsh-remote-passkey-0.1.2.tgz` 后，在压缩包所在目录执行下方命令。只有源码时，先按[从源码构建](#从源码构建)生成安装包。
 
 ```bash
-dsh plugin --profile desktop add "$PWD/dsh-remote-passkey-0.1.1.tgz"
+dsh plugin --profile desktop add "$PWD/dsh-remote-passkey-0.1.2.tgz"
 ```
 
 按宿主提示重启，打开 **设置 → 远程访问 → 首次安装向导**。新安装时，远程登录页和局域网转发默认都关闭。

@@ -7,7 +7,7 @@
 <p align="center"><a href="README.md">简体中文</a> · <strong>English</strong></p>
 
 <p align="center">
-  <img alt="v0.1.0" src="https://img.shields.io/badge/version-0.1.0-176b75?style=flat-square">
+  <img alt="v0.1.2" src="https://img.shields.io/badge/version-0.1.2-176b75?style=flat-square">
   <img alt="DSH Desktop" src="https://img.shields.io/badge/host-DSH%20Desktop-7da1de?style=flat-square">
   <img alt="WebAuthn" src="https://img.shields.io/badge/passkeys-WebAuthn-2f6f4f?style=flat-square">
 </p>
@@ -49,12 +49,12 @@ If your iPhone and Mac share one iCloud passkey, consider registering a separate
 
 ## Install
 
-Requires **DeepSeek Harness Desktop** `>=0.3.0-rc.1 <0.4.0-0` and a browser with WebAuthn, discoverable credentials and the `PublicKeyCredential` JSON methods.
+Designed for **DeepSeek Harness Desktop**. The plugin declares no DSH version range and has been verified on `0.4.0-alpha.1`; other versions depend on the compatibility of their host interfaces. The browser needs WebAuthn, discoverable credentials and the `PublicKeyCredential` JSON methods.
 
-Run this in the directory containing `dsh-remote-passkey-0.1.1.tgz`. If you have the source tree, [build the archive first](#build-from-source).
+Run this in the directory containing `dsh-remote-passkey-0.1.2.tgz`. If you have the source tree, [build the archive first](#build-from-source).
 
 ```bash
-dsh plugin --profile desktop add "$PWD/dsh-remote-passkey-0.1.1.tgz"
+dsh plugin --profile desktop add "$PWD/dsh-remote-passkey-0.1.2.tgz"
 ```
 
 Restart if prompted, then open **Settings → dsh-remote-passkey → Setup guide**. Both features default to off.

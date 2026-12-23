@@ -10,6 +10,8 @@ const out = join(root, 'dist')
 const read = file => readFileSync(join(root, file), 'utf8')
 const manifest = JSON.parse(read('package.json'))
 delete manifest.scripts
+// The source stays private to prevent accidental publishes; only the sanitized release copy is public.
+delete manifest.private
 const assets = manifest.files
 if (manifest.name !== 'dsh-remote-passkey') throw Error('Unexpected package name')
 const patch = ['- insert:', `    - id: ${manifest.name}`, `      name: '${manifest.name}'`, ''].join('\n')
